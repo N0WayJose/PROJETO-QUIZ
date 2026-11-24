@@ -4,20 +4,22 @@ import sympy as sp
 import matplotlib.pyplot as plt
 import random
 
-# ==========================================
-# 1. CONFIGURAÇÃO E CSS CUSTOMIZADO
-# ==========================================
-st.set_page_config(page_title="Plataforma de Matemática", layout="wide") # Mudei para "wide" para usar as laterais
 
+# 1. CONFIGURAÇÃO E CSS CUSTOMIZADO
+
+# Configura o título da aba do navegador e o layout (wide = usa a tela toda)
+st.set_page_config(page_title="Plataforma de Matemática", layout="wide")
+
+# isso aqui Injeta código CSS para deixar o site com o tema escuro/roxo, botões bonitos e as animações que escolhi
 st.markdown("""
 <style>
-    /* Fundo escuro */
+    /* Fundo escuro com degradê */
     .stApp {
         background: linear-gradient(180deg, #1a1a2e 0%, #0f0f16 100%);
         color: #e0e0e0;
     }
     
-    /* Animação de Fade-Down */
+    /* Animação de Fade-Down (desce suavemente ao carregar) */
     @keyframes fadeDown {
         from { opacity: 0; transform: translateY(-15px); }
         to { opacity: 1; transform: translateY(0); }
@@ -27,14 +29,14 @@ st.markdown("""
         padding-top: 2rem !important;
     }
 
-    /* Títulos e Textos */
+    /* Estilo dos Títulos e Textos */
     h1, h2, h3, h4, p, label {
         color: #e0e0e0 !important;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     h1 { text-align: center; margin-bottom: 2rem; font-weight: 600; letter-spacing: 1px; }
     
-    /* Estilo das Abas (Tabs) */
+    /* Estilo das Abas (Teoria / Prática) */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         justify-content: flex-start;
@@ -54,7 +56,7 @@ st.markdown("""
         border-color: #7c43bd !important;
     }
 
-    /* Botões */
+    /* Estilo dos Botões normais */
     .stButton > button {
         background-color: #2a2a40;
         color: #ffffff;
@@ -71,7 +73,7 @@ st.markdown("""
         color: white;
     }
 
-    /* Radio Buttons */
+    /* Estilo dos Radio Buttons (opções de resposta) */
     div[role="radiogroup"] label {
         padding: 10px 15px;
         background-color: #1e1e2f;
@@ -85,14 +87,14 @@ st.markdown("""
         border: 1px solid #6200ea;
     }
     
-    /* Caixas de mensagem */
+    /* Estilo das caixas de mensagem (Sucesso, Erro, Aviso) */
     .stAlert {
         background-color: #1e1e2f !important;
         border: 1px solid #3a3a5a !important;
         color: #e0e0e0 !important;
     }
 
-    /* Card de Dica (quando não há imagem) */
+    /* Card de Dica (mostrado quando a pergunta não tem imagem) */
     .dica-card {
         background-color: #24243a;
         border-left: 5px solid #6200ea;
@@ -103,14 +105,20 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Isso irá mostrar os grafícos do nosso projeto!
-# FUNÇÕES DE GERAÇÃO DE GRÁFICOS
+
+# 2. FUNÇÕES AUXILIARES (GRÁFICOS)
+
+# Essa função é a que desenha os gráficos na tela usando a biblioteca Matplotlib.
+# Ela recebe a equação matemática, os limites do gráfico, o título, etc.
 def plotar_funcao(expr_sympy, x_min=-10, x_max=10, titulo="Gráfico", preencher_area=False, esconder_legenda=False):
     x = sp.Symbol('x')
+    # Transforma a equação matemática do Sympy em algo que o Numpy/Matplotlib entende
     f_num = sp.lambdify(x, expr_sympy, 'numpy')
+    # Cria os pontos do eixo X e calcula os pontos do eixo Y
     x_vals = np.linspace(x_min, x_max, 400)
     y_vals = f_num(x_vals)
     
+    # isso ccria a "tela" do gráfico com fundo escuro
     fig, ax = plt.subplots(figsize=(7, 5))
     fig.patch.set_facecolor('#1a1a2e')
     ax.set_facecolor('#1a1a2e')
@@ -119,37 +127,47 @@ def plotar_funcao(expr_sympy, x_min=-10, x_max=10, titulo="Gráfico", preencher_
     label_linha = "" if esconder_legenda else "f(x)"
     ax.plot(x_vals, y_vals, color='#b388ff', linewidth=2, label=label_linha)
     
+    # Desenha as linhas dos eixos X e Y no meio do gráfico
     ax.axhline(0, color='#555555', linewidth=1)
     ax.axvline(0, color='#555555', linewidth=1)
+    # Adiciona a grade quadriculada
     ax.grid(True, linestyle='--', alpha=0.2, color='#777777')
+    # Define o título e a cor dos números nos eixos
     ax.set_title(titulo, color='#e0e0e0')
     ax.tick_params(colors='#a0a0b0')
     
+    # Se for para preencher a área (usado nas integrais), pinta de roxo
     if preencher_area:
         ax.fill_between(x_vals, y_vals, 0, where=(x_vals >= x_min), color='#6200ea', alpha=0.3)
     
-    # Só mostra a legenda se NÃO for para esconder
+    # mostra só a legenda se NÃO for para esconder
     if not esconder_legenda:
         ax.legend(facecolor='#24243a', labelcolor='#e0e0e0', framealpha=0.8)
     
+    # Manda o Streamlit exibir o gráfico na tela
     st.pyplot(fig)
+    # Fecha a figura para não gastar memória do computador
     plt.close(fig)
 
-# ==========================================
-# ESTADO INICIAL E NAVEGAÇÃO
-# ==========================================
+
+# 3. ESTADO INICIAL E NAVEGAÇÃO
+
+# O 'session_state' serve para o Streamlit "lembrar" de informações enquanto o usuário navega.
+# Aqui, estamos dizendo que a página inicial é o "menu".
 if 'pagina_atual' not in st.session_state:
     st.session_state.pagina_atual = "menu"
 
+# Se a página atual for o menu, mostra a tela inicial
 if st.session_state.pagina_atual == "menu":
     st.title("Plataforma de Matemática")
     st.markdown("<p style='text-align: center; color: #a0a0b0; margin-bottom: 3rem;'>Selecione um módulo para estudar</p>", unsafe_allow_html=True)
     
-    # Centralizando os botões do menu
+    # Centraliza os botões do menu criando colunas vazias nas laterais
     col_vazia1, col_central, col_vazia2 = st.columns([1, 2, 1])
     with col_central:
         col1, col2 = st.columns(2, gap="medium")
         with col1:
+            # Se clicar no botão, muda a página para "func" e recarrega
             if st.button("Aula 1: Funções", key="menu_func", use_container_width=True):
                 st.session_state.pagina_atual = "func"; st.rerun()
             if st.button("Aula 3: Derivadas", key="menu_der", use_container_width=True):
@@ -160,22 +178,27 @@ if st.session_state.pagina_atual == "menu":
             if st.button("Aula 4: Integrais", key="menu_int", use_container_width=True):
                 st.session_state.pagina_atual = "int"; st.rerun()
 
+# Se NÃO for o menu, significa que o usuário está dentro de uma aula
 else:
+    # Botão para voltar ao menu
     if st.button("Voltar ao Menu Principal"):
         st.session_state.pagina_atual = "menu"; st.rerun()
 
-    # ==========================================
-    # LAYOUT DE DUAS COLUNAS PARA OS MÓDULOS
-    # ==========================================
+
+    # 4. LAYOUT DE DUAS COLUNAS (Quiz e Imagem)
+
+    # Cria duas colunas: uma para o quiz (maior) e uma para a imagem (menor)
     col_quiz, col_imagem = st.columns([1.2, 1], gap="large")
 
-    # ------------------------------------------
     # MÓDULO 1: FUNÇÕES
-    # ------------------------------------------
+
     if st.session_state.pagina_atual == "func":
+        # Coluna da Esquerda (Quiz)
         with col_quiz:
             st.header("Aula 1: Funções")
+            # Cria as abas de Teoria e Prática
             tab_teoria, tab_pratica = st.tabs(["Teoria", "Prática (Quiz)"])
+            
             with tab_teoria:
                 st.markdown("""
                 * **Constante:** f(x) = c. Reta horizontal.
@@ -184,31 +207,37 @@ else:
                 """)
             
             with tab_pratica:
+                # Inicializa a pergunta atual como vazia
                 if 'func_q_atual' not in st.session_state:
                     st.session_state.func_q_atual = None
 
-                # Adicionei a flag "esconder_nome" para a lógica do gráfico
+                # Banco de questões: 'esconder_nome' diz se devemos esconder o nome do gráfico
                 questoes_func = [
                     {"texto": "f(x) = 2x + 3. Qual o valor de f(4)?", "resp": "11", "expl": "2(4) + 3 = 11.", "img": {"tipo": "afim", "a": 2, "b": 3}, "esconder_nome": False},
                     {"texto": "f(x) = x² - 4. Qual o valor de f(3)?", "resp": "5", "expl": "3² - 4 = 9 - 4 = 5.", "img": {"tipo": "quadratica", "a": 1, "b": 0, "c": -4}, "esconder_nome": False},
-                    {"texto": "Qual é o tipo de gráfico que representa f(x) = 3x² + 2x - 1?", "resp": "Parábola", "expl": "Funções quadráticas (ax²) geram parábolas.", "img": {"tipo": "quadratica", "a": 3, "b": 2, "c": -1}, "esconder_nome": True}, # <--- ESCONDE AQUI
-                    {"texto": "A função f(x) = 7 é do tipo:", "resp": "Constante", "expl": "O valor não muda, f(x) é sempre 7.", "img": {"tipo": "constante", "c": 7}, "esconder_nome": True}, # <--- ESCONDE AQUI
+                    {"texto": "Qual é o tipo de gráfico que representa f(x) = 3x² + 2x - 1?", "resp": "Parábola", "expl": "Funções quadráticas (ax²) geram parábolas.", "img": {"tipo": "quadratica", "a": 3, "b": 2, "c": -1}, "esconder_nome": True}, 
+                    {"texto": "A função f(x) = 7 é do tipo:", "resp": "Constante", "expl": "O valor não muda, f(x) é sempre 7.", "img": {"tipo": "constante", "c": 7}, "esconder_nome": True}, 
                     {"texto": "A função f(x) = -2x + 5 é crescente ou decrescente?", "resp": "Decrescente", "expl": "O coeficiente 'a' é negativo (-2).", "img": {"tipo": "afim", "a": -2, "b": 5}, "esconder_nome": False}
                 ]
 
+                # Botão para sortear uma questão nova
                 if st.button("Gerar nova questão!", key="btn_sort_func"):
                     st.session_state.func_q_atual = random.choice(questoes_func)
                     st.rerun() 
 
+                # Se houver uma questão sorteada, mostra ela na tela
                 if st.session_state.func_q_atual:
                     q = st.session_state.func_q_atual
                     st.write(f"**{q['texto']}**")
                     
+                    # Cria as opções de resposta (embaralhadas e sem duplicatas)
                     opcoes = [q['resp'], "10", "Parábola", "Constante", "5"]
                     opcoes = sorted(list(set(opcoes)))
                     
+                    # Radio button com index=None (nenhuma opção marcada inicialmente)
                     resp_user = st.radio("Sua resposta:", opcoes, index=None, key=f"radio_func_{q['texto']}")
                     
+                    # Botão para verificar se acertou
                     if st.button("Verificar Resposta", key="btn_ver_func"):
                         if resp_user is None: st.warning("Selecione uma opção.")
                         elif resp_user == q['resp']:
@@ -218,17 +247,19 @@ else:
                             st.error("Você errou.")
                             st.info(f"Resposta correta: {q['resp']}. Passo a passo: {q['expl']}")
 
+        # Coluna da Direita (Imagem do gráfico)
         with col_imagem:
             st.write("<br><br>", unsafe_allow_html=True) 
+            # Se existir uma questão atual e ela tiver imagem
             if st.session_state.func_q_atual and "img" in st.session_state.func_q_atual:
                 img_data = st.session_state.func_q_atual["img"]
                 esconder = st.session_state.func_q_atual.get("esconder_nome", False)
                 
                 x = sp.Symbol('x')
                 
-                # Lógica para definir o título do gráfico na tela
+                # Define o título do gráfico. Se 'esconder' for True, usa um título neutro.
                 if esconder:
-                    titulo_grafico = "Gráfico de f(x)" # Título neutro
+                    titulo_grafico = "Gráfico de f(x)" 
                 else:
                     if img_data["tipo"] == "afim":
                         titulo_grafico = f"Visualização: f(x) = {img_data['a']}x + {img_data['b']}"
@@ -237,7 +268,7 @@ else:
                     else:
                         titulo_grafico = f"Visualização: f(x) = {img_data['c']}"
                 
-                # Desenhando a função
+                # Constrói a equação matemática dependendo do tipo
                 if img_data["tipo"] == "afim":
                     expr = img_data["a"] * x + img_data["b"]
                 elif img_data["tipo"] == "quadratica":
@@ -245,9 +276,10 @@ else:
                 elif img_data["tipo"] == "constante":
                     expr = sp.Integer(img_data["c"])
                 
-                # Passamos o título e se deve esconder a legenda
+                # Chama a função que desenha o gráfico
                 plotar_funcao(expr, titulo=titulo_grafico, esconder_legenda=esconder)
                 
+            # Se não tiver imagem (pergunta teórica), mostra o card de dica
             else:
                 st.markdown("""
                 <div class="dica-card">
@@ -306,13 +338,14 @@ else:
             if st.session_state.lim_q_atual and "img" in st.session_state.lim_q_atual:
                 img_data = st.session_state.lim_q_atual["img"]
                 if img_data["tipo"] == "limite":
-                    # Desenha uma função com um "buraco" para representar o limite
+                    # Gera um gráfico simples com um ponto de interesse para ilustrar o limite
                     x_vals = np.linspace(img_data["a"] - 5, img_data["a"] + 5, 400)
-                    y_vals = x_vals + img_data["a"] # Exemplo simples de função contínua
+                    y_vals = x_vals + img_data["a"] 
                     
                     fig, ax = plt.subplots(figsize=(7, 5))
                     fig.patch.set_facecolor('#1a1a2e'); ax.set_facecolor('#1a1a2e')
                     ax.plot(x_vals, y_vals, color='#b388ff', linewidth=2)
+                    # Desenha um círculo no ponto de interesse
                     ax.scatter([img_data["a"]], [img_data["a"]*2], color='#1a1a2e', edgecolors='#b388ff', s=100, zorder=5, label="Ponto de Interesse")
                     ax.axhline(0, color='#555555'); ax.axvline(0, color='#555555')
                     ax.grid(True, linestyle='--', alpha=0.2)
@@ -374,21 +407,20 @@ else:
             if st.session_state.der_q_atual and "img" in st.session_state.der_q_atual:
                 img_data = st.session_state.der_q_atual["img"]
                 if img_data["tipo"] == "derivada":
-                    # Plota a função original e desenha a reta tangente em um ponto
+                    # Aqui o código desenha a função e a reta tangente para explicar a derivada visualmente
                     x = sp.Symbol('x')
                     expr = sp.sympify(img_data["func"])
                     f_num = sp.lambdify(x, expr, 'numpy')
                     
-                    # Ponto para a reta tangente
-                    x0 = 1.5
+                    x0 = 1.5 # Ponto onde a reta tangente toca
                     y0 = f_num(x0)
-                    deriv = sp.diff(expr, x)
+                    deriv = sp.diff(expr, x) # Calcula a derivada real com Sympy
                     deriv_num = sp.lambdify(x, deriv, 'numpy')
-                    m = deriv_num(x0)
+                    m = deriv_num(x0) # Coeficiente angular (inclinação)
                     
                     x_vals = np.linspace(-5, 5, 400)
                     y_vals = f_num(x_vals)
-                    y_tangente = m * (x_vals - x0) + y0
+                    y_tangente = m * (x_vals - x0) + y0 # Equação da reta tangente
                     
                     fig, ax = plt.subplots(figsize=(7, 5))
                     fig.patch.set_facecolor('#1a1a2e'); ax.set_facecolor('#1a1a2e')
@@ -428,7 +460,7 @@ else:
                     {"texto": "Calcule a integral: ∫ 5 dx", "resp": "5x + C", "expl": "Constante * x. Adicione C.", "img": {"tipo": "integral", "func": "5"}},
                     {"texto": "A integral definida de 0 a 2 de 2x dx vale:", "resp": "4", "expl": "A primitiva é x². Avaliando de 0 a 2: 2² - 0² = 4.", "img": {"tipo": "area", "func": "2*x"}}
                 ]
-# Exemplo
+
                 if st.button("Gerar nova Questão", key="btn_sort_int"):
                     st.session_state.int_q_atual = random.choice(questoes_int)
                     st.rerun()
@@ -460,10 +492,10 @@ else:
                     expr = sp.sympify(img_data["func"])
                     
                     if img_data["tipo"] == "area":
-                        # Plota a área definida
+                        # Se for integral definida, preenche a área sob a curva de roxo
                         plotar_funcao(expr, x_min=0, x_max=2, titulo="Área sob a Curva (de 0 a 2)", preencher_area=True)
                     else:
-                        # Plota a função original
+                        # Se for indefinida, só mostra a curva
                         plotar_funcao(expr, titulo="Função a ser integrada")
             else:
                 st.markdown("""
@@ -473,4 +505,5 @@ else:
                 </div>
                 """, unsafe_allow_html=True)
 
+# Rodapé da página
 st.markdown("<br><hr style='border-color: #3a3a5a;'><p style='text-align: center; color: #666; font-size: 0.9rem;'>Desenvolvido como um projeto para Flaviana.</p>", unsafe_allow_html=True)
