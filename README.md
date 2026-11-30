@@ -25,7 +25,7 @@ O ensino de Cálculo Diferencial e Integral frequentemente enfrenta dificuldades
 
 
 
-## Como Executar o Projeto Localmente (OPICIONAL. VOCÊ PODE UTILIZAR ELE A PARTIR DO LINKA ABAIXO!)
+## Como Executar o Projeto Localmente (OPICIONAL; VOCÊ PODE UTILIZAR ELE A PARTIR DO LINK ABAIXO!)
 
 https://projeto-quiz-g7pv9yn574hdene3gt29vw.streamlit.app/
 
