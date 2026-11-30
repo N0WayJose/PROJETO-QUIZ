@@ -10,9 +10,11 @@ Este é um projeto de quiz educacional desenvolvido em Python com a biblioteca *
 - **Gráfico Estático:** O módulo de Funções exibe um gráfico gerado dinamicamente para auxiliar na visualização.
 - **Interface Simples e Amigável:** Criada com Streamlit, com cores de sucesso (verde) e erro (vermelho) para facilitar a usabilidade.
 
-## Como Executar o Projeto Localmente (OPICIONAL. VOCÊ PODE UTILIZAR ELE A PARTIR DE UM LINK)
+## Como Executar o Projeto Localmente (OPICIONAL. VOCÊ PODE UTILIZAR ELE A PARTIR DO LINKA ABAIXO!)
 
-Siga os passos abaixo para rodar o quiz na sua máquina.
+https://projeto-quiz-g7pv9yn574hdene3gt29vw.streamlit.app/
+
+Siga os passos abaixo para rodar o quiz na sua própria máquina.
 
 # Pré-requisitos
 
