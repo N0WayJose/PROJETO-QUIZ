@@ -37,34 +37,25 @@ https://projeto-quiz-g7pv9yn574hdene3gt29vw.streamlit.app/
 Siga os passos abaixo para rodar o quiz na sua própria máquina.
 
 ### Pré-requisitos
-- Python 3.10 ou superior instalado.
-- Git instalado (para clonar nosso repositório).
-- Editor de código (como o VS Code).
 
-### Passo a Passo
+| Software | Versão mínima | Como verificar |
+|----------|---------------|----------------|
+| **Python** | 3.10+ | `python --version` (Windows) ou `python3 --version` (Linux/macOS) |
+| **pip** | Atualizado | `pip --version` |
+| **Git** | Qualquer versão recente | `git --version` |
+| **Navegador** | Chrome, Edge, Firefox ou Safari | — |
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/N0WayJose/PROJETO-QUIZ
-   cd projeto-quiz
+Se `python --version` não funcionar no Windows, tente `py --version`. Caso não funcione, baixe o Python em https://www.python.org/downloads/ e **marque “Add Python to PATH”** durante a instalação.
 
-##  1.1 Crie e ative um ambiente virtual (opcional, mas recomendado):
+---
 
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
+### 5.2 Passo a passo — Windows
 
-## 1.2 Instale as dependências:
+1. **Abra o Prompt de Comando** (`Win + R` → `cmd` → Enter) **ou** o **PowerShell**.
 
-pip install -r requirements.txt
-
-## 1.3 Execute a aplicação:
-
-python -m streamlit run app.py
-
-O endereço padrão é http://localhost:8501.
+2. **Escolha uma pasta** onde o projeto vai ficar:
+   ```powershell
+   cd C:\Users\SeuUsuario\Documents
 
 ## Ferramenta: ChatGPT (OpenAI)
 
