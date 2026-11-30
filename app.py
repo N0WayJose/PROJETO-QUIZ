@@ -110,44 +110,61 @@ st.markdown("""
 
 # Essa função é a que desenha os gráficos na tela usando a biblioteca Matplotlib.
 # Ela recebe a equação matemática, os limites do gráfico, o título, etc.
-def plotar_funcao(expr_sympy, x_min=-10, x_max=10, titulo="Gráfico", preencher_area=False, esconder_legenda=False):
+def plotar_funcao(expr, titulo="Função", label_linha="f(x)", x_min=-10, x_max=10, preencher_area=False):
+    import numpy as np
+    import matplotlib.pyplot as plt
+    
     x = sp.Symbol('x')
-    # Transforma a equação matemática do Sympy em algo que o Numpy/Matplotlib entende
-    f_num = sp.lambdify(x, expr_sympy, 'numpy')
-    # Cria os pontos do eixo X e calcula os pontos do eixo Y
-    x_vals = np.linspace(x_min, x_max, 400)
-    y_vals = f_num(x_vals)
     
-    # isso ccria a "tela" do gráfico com fundo escuro
-    fig, ax = plt.subplots(figsize=(7, 5))
-    fig.patch.set_facecolor('#1a1a2e')
-    ax.set_facecolor('#1a1a2e')
+    # Define o intervalo do gráfico com base nos parâmetros recebidos
+    x_vals = np.linspace(x_min, x_max, 500)
     
-    # Se for esconder, o label é vazio, senão é f(x)
-    label_linha = "" if esconder_legenda else "f(x)"
-    ax.plot(x_vals, y_vals, color='#b388ff', linewidth=2, label=label_linha)
+    # Transforma a expressão do SymPy em uma função numérica do NumPy
+    f = sp.lambdify(x, expr, 'numpy')
     
-    # Desenha as linhas dos eixos X e Y no meio do gráfico
-    ax.axhline(0, color='#555555', linewidth=1)
-    ax.axvline(0, color='#555555', linewidth=1)
-    # Adiciona a grade quadriculada
-    ax.grid(True, linestyle='--', alpha=0.2, color='#777777')
-    # Define o título e a cor dos números nos eixos
-    ax.set_title(titulo, color='#e0e0e0')
-    ax.tick_params(colors='#a0a0b0')
-    
-    # Se for para preencher a área (usado nas integrais), pinta de roxo
-    if preencher_area:
-        ax.fill_between(x_vals, y_vals, 0, where=(x_vals >= x_min), color='#6200ea', alpha=0.3)
-    
-    # mostra só a legenda se NÃO for para esconder
-    if not esconder_legenda:
-        ax.legend(facecolor='#24243a', labelcolor='#e0e0e0', framealpha=0.8)
-    
-    # Manda o Streamlit exibir o gráfico na tela
-    st.pyplot(fig)
-    # Fecha a figura para não gastar memória do computador
-    plt.close(fig)
+    try:
+        # Calcula os valores de Y
+        y_vals = f(x_vals)
+        
+        # TRATAMENTO 1: Se a função for constante (ex: f(x) = 5)
+        if np.isscalar(y_vals):
+            y_vals = np.full_like(x_vals, y_vals, dtype=float)
+        
+        # Converte para array e garante que seja float
+        y_vals = np.asarray(y_vals, dtype=float)
+        
+        # TRATAMENTO 2: Remove pontos onde a função "quebra" (NaN, infinito)
+        mask = np.isfinite(y_vals)
+        x_vals_limpos = x_vals[mask]
+        y_vals_limpos = y_vals[mask]
+        
+        # Criação do gráfico
+        fig, ax = plt.subplots(figsize=(8, 4))
+        
+        # Desenha a linha da função
+        ax.plot(x_vals_limpos, y_vals_limpos, color='#b388ff', linewidth=2, label=label_linha)
+        
+        # NOVO: Se for uma integral definida, preenche a área sob a curva
+        if preencher_area:
+            ax.fill_between(x_vals_limpos, y_vals_limpos, color='#b388ff', alpha=0.3, label='Área Calculada')
+        
+        # Linhas dos eixos X e Y
+        ax.axhline(0, color='white', linewidth=1, alpha=0.5)
+        ax.axvline(0, color='white', linewidth=1, alpha=0.5)
+        
+        ax.set_title(titulo, color='white')
+        ax.grid(True, alpha=0.3)
+        ax.legend()
+        
+        # Deixa o fundo do gráfico escuro para combinar com o Streamlit
+        fig.patch.set_facecolor('#0e1117')
+        ax.set_facecolor('#0e1117')
+        ax.tick_params(colors='white')
+        
+        st.pyplot(fig)
+        
+    except Exception as e:
+        st.warning(f"Não foi possível gerar o gráfico para esta função: {e}")
 
 
 # 3. ESTADO INICIAL E NAVEGAÇÃO
