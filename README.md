@@ -1,3 +1,8 @@
+# Integrantes deste projeto.
+- José Valnei da Costa Filho
+- Pedro Manoel
+- Bruno
+
 # Quiz Interativo de Cálculo
 
 Este é um projeto de quiz educacional desenvolvido em Python com a biblioteca **Streamlit**. O objetivo é testar e reforçar conhecimentos de Cálculo por meio de perguntas de múltipla escolha com feedback imediato e explicações detalhadas.
