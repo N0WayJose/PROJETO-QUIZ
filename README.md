@@ -49,13 +49,30 @@ Se `python --version` não funcionar no Windows, tente `py --version`. Caso não
 
 ---
 
-### 5.2 Passo a passo — Windows
+### Passo a passo — Windows
 
 1. **Abra o Prompt de Comando** (`Win + R` → `cmd` → Enter) **ou** o **PowerShell**.
 
 2. **Escolha uma pasta** onde o projeto vai ficar:
    ```powershell
    cd C:\Users\SeuUsuario\Documents
+
+   git clone https://github.com/N0WayJose/PROJETO-QUIZ.git
+cd PROJETO-QUIZ
+
+(Recomendado) Crie um ambiente virtual:
+python -m venv venv
+venv\Scripts\activate
+
+Você verá (venv) no início da linha do terminal.
+
+Instale as dependências:
+
+pip install -r requirements.txt
+
+Execute a aplicação:
+
+python -m streamlit run app.py
 
 ## Ferramenta: ChatGPT (OpenAI)
 
