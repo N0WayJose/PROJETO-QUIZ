@@ -40,7 +40,7 @@ Siga os passos abaixo para rodar o quiz na sua própria máquina.
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/seu-usuario/projeto-quiz.git
+   git clone https://github.com/N0WayJose/PROJETO-QUIZ
    cd projeto-quiz
 
 ##  1.1 Crie e ative um ambiente virtual (opcional, mas recomendado):
@@ -63,9 +63,15 @@ O endereço padrão é http://localhost:8501.
 
 ## Ferramenta: ChatGPT (OpenAI)
 
-Ajustes e validação humana: o código foi adaptado para incluir o design escuro/roxo, as abas Teoria/Prática e o sorteio aleatório de questões, que não estavam no escopo original.
-Estruturar a lógica inicial do quiz com 4 módulos e sistema de acerto/erro.
-Corrigir o erro "TypeError: plotar_funcao() got an unexpected keyword argument 'x_min'" que ocorria no Streamlit Cloud.
+- Ajustes e validação humana: o código foi adaptado para incluir o design escuro/roxo, as abas Teoria/Prática e o sorteio aleatório de questões, que não estavam no escopo original.
+
+- Assistência em criação de cálculos.
+
+- Estruturar a lógica inicial do quiz com 4 módulos e sistema de acerto/erro.
+
+- Corrigir o erro "TypeError: plotar_funcao() got an unexpected keyword argument 'x_min'" que ocorria no Streamlit Cloud.
 Gerar o gráfico da reta tangente no módulo de Derivadas para ilustrar a interpretação geométrica.
-Resultado: trecho de código que calcula sp.diff(expr, x), avalia no ponto x0 e plota y_tangente = m * (x - x0) + y0.
-Ajustes e validação humana: o ponto x0 = 1.5 foi escolhido manualmente e o intervalo do eixo Y foi limitado a [-10, 15] para melhor visualização.
+
+- Resultado: trecho de código que calcula sp.diff(expr, x), avalia no ponto x0 e plota y_tangente = m * (x - x0) + y0.
+
+- Ajustes e validação humana: o ponto x0 = 1.5 foi escolhido manualmente e o intervalo do eixo Y foi limitado a [-10, 15] para melhor visualização.
