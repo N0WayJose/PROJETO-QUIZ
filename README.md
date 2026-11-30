@@ -1,7 +1,7 @@
 # Integrantes deste projeto.
 - José Valnei da Costa Filho
 - Pedro Manoel
-- Bruno
+- Bruno Michell da Silva
 
 # Quiz Interativo de Cálculo
 
